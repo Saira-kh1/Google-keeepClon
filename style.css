@@ -1,0 +1,261 @@
+ /* ----- Basic layout & variables ----- */
+ :root {
+   --bg: #f7f7f7;
+   --card-bg: #fff;
+   --accent: #ffcc00;
+   --text: #1f2937;
+   --muted: #6b7280;
+   --max-width: 1100px;
+   --radius: 12px;
+   --shadow: 0 4px 14px rgba(16, 24, 40, 0.08);
+ }
+
+ * {
+   box-sizing: border-box
+ }
+
+ html,
+ body {
+   height: 100%
+ }
+
+ body {
+   margin: 0;
+   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+   background: linear-gradient(180deg, #fbf9ff 0%, var(--bg) 100%);
+   color: var(--text);
+   -webkit-font-smoothing: antialiased;
+   -moz-osx-font-smoothing: grayscale;
+   padding: 24px;
+   display: flex;
+   justify-content: center;
+ }
+
+ .app {
+   width: 100%;
+   max-width: var(--max-width);
+ }
+
+ header {
+   display: flex;
+   align-items: center;
+   gap: 16px;
+   margin-bottom: 18px;
+ }
+
+ .brand {
+   display: flex;
+   align-items: center;
+   gap: 12px
+ }
+
+ .logo {
+   width: 44px;
+   height: 44px;
+   border-radius: 10px;
+   background: linear-gradient(135deg, #fbbc05, #ea4335);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   color: white;
+   font-weight: 700
+ }
+
+ .title {
+   font-size: 1.15rem;
+   font-weight: 600
+ }
+
+ /* controls */
+ .controls {
+   display: flex;
+   gap: 8px;
+   align-items: center;
+   margin-left: auto
+ }
+
+ .search {
+   background: white;
+   padding: 8px 12px;
+   border-radius: 999px;
+   box-shadow: var(--shadow);
+   display: flex;
+   gap: 8px;
+   align-items: center
+ }
+
+ .search input {
+   border: 0;
+   outline: none;
+   width: 220px
+ }
+
+ .btn {
+   background: var(--card-bg);
+   border: 1px solid #e7e7e7;
+   padding: 8px 12px;
+   border-radius: 8px;
+   cursor: pointer
+ }
+
+ /* create note area */
+ .composer {
+   background: transparent;
+   margin-bottom: 18px
+ }
+
+ .composer .new-note {
+   display: flex;
+   gap: 8px;
+   background: var(--card-bg);
+   padding: 12px;
+   border-radius: 12px;
+   box-shadow: var(--shadow);
+   align-items: flex-start
+ }
+
+ .composer .avatar {
+   width: 44px;
+   height: 44px;
+   border-radius: 8px;
+   background: #eaeaea;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   color: var(--muted)
+ }
+
+ .composer .inputs {
+   flex: 1
+ }
+
+ .composer input.title {
+   width: 100%;
+   border: 0;
+   outline: none;
+   font-weight: 600
+ }
+
+ .composer textarea.body {
+   width: 100%;
+   border: 0;
+   outline: none;
+   resize: none;
+   height: 48px
+ }
+
+ .composer .tools {
+   display: flex;
+   gap: 6px;
+   align-items: center;
+   margin-top: 8px
+ }
+
+ /* notes grid */
+ .notes-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+   gap: 16px
+ }
+
+ .note {
+   background: var(--card-bg);
+   padding: 12px;
+   border-radius: 12px;
+   box-shadow: var(--shadow);
+   position: relative;
+   word-wrap: break-word
+ }
+
+ .note.pinned::before {
+   content: '📌';
+   position: absolute;
+   right: 10px;
+   top: 10px
+ }
+
+ .note h3 {
+   margin: 0 0 6px 0;
+   font-size: 1rem
+ }
+
+ .note p {
+   margin: 0;
+   color: var(--muted);
+   white-space: pre-wrap
+ }
+
+ .note .note-actions {
+   display: flex;
+   gap: 6px;
+   margin-top: 10px
+ }
+
+ .small {
+   font-size: 0.85rem;
+   color: var(--muted)
+ }
+
+ /* footer panels */
+ .panels {
+   display: flex;
+   gap: 10px;
+   margin-top: 16px;
+   align-items: center
+ }
+
+ .panel-btn {
+   background: transparent;
+   border: 0;
+   padding: 6px 8px;
+   border-radius: 8px;
+   cursor: pointer
+ }
+
+ /* modal */
+ .modal {
+   position: fixed;
+   inset: 0;
+   display: none;
+   align-items: center;
+   justify-content: center;
+   background: rgba(2, 6, 23, 0.35);
+   z-index: 50
+ }
+
+ .modal.open {
+   display: flex
+ }
+
+ .modal .card {
+   width: 90%;
+   max-width: 720px;
+   background: var(--card-bg);
+   padding: 18px;
+   border-radius: 14px
+ }
+
+ /* color swatches */
+ .swatches {
+   display: flex;
+   gap: 8px
+ }
+
+ .swatch {
+   width: 28px;
+   height: 20px;
+   border-radius: 6px;
+   border: 1px solid rgba(0, 0, 0, 0.06);
+   cursor: pointer
+ }
+
+ /* responsive */
+ @media (max-width:640px) {
+   .search input {
+     width: 120px
+   }
+
+   .controls {
+     gap: 6px
+   }
+ }

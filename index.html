@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Google Keep Clone — HTML/CSS/JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">SK</div>
+        <div>
+          <div class="title">Keep — Notes</div>
+          <div class="small">Built with vanilla JS + DOM & localStorage</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search" title="Search notes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#6b7280" stroke-width="1.5"/></svg>
+          <input id="search" placeholder="Search notes, labels, text...">
+        </div>
+        <button class="btn" id="show-archived">Archived</button>
+        <button class="btn" id="show-trash">Trash</button>
+      </div>
+    </header>
+
+    <section class="composer">
+      <!-- composer uses DOM creation in JS; this area initially has a minimal structure and JS will attach behavior -->
+      <div class="new-note" id="composer">
+        <div class="avatar">U</div>
+        <div class="inputs">
+          <input id="note-title" class="title" placeholder="Title (optional)">
+          <textarea id="note-body" class="body" placeholder="Take a note..."></textarea>
+          <div class="tools">
+            <button class="panel-btn" id="btn-checklist">☑️ Checklist</button>
+            <button class="panel-btn" id="btn-image">🖼️ Image URL</button>
+            <button class="panel-btn" id="btn-reminder">⏰ Reminder</button>
+            <div style="flex:1"></div>
+            <div class="swatches" id="composer-swatches"></div>
+            <button class="btn" id="add-note">Add</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div class="notes-grid" id="notes-grid"></div>
+
+      <div class="panels">
+        <div class="small">Showing: <span id="view-label">All Notes</span></div>
+        <div style="flex:1"></div>
+        <div class="small">Tip: Click a note to edit. Pin notes to keep them on top.</div>
+      </div>
+    </main>
+
+    <!-- edit modal -->
+    <div class="modal" id="modal">
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div style="width:44px;height:44px;border-radius:8px;background:#eaeaea;display:flex;align-items:center;justify-content:center">U</div>
+          <div style="flex:1">
+            <input id="edit-title" placeholder="Title" style="width:100%;border:0;outline:none;font-weight:600;padding:6px 0">
+            <textarea id="edit-body" placeholder="Take a note..." style="width:100%;border:0;outline:none;resize:vertical;min-height:120px"></textarea>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+              <div class="swatches" id="edit-swatches"></div>
+              <button class="btn" id="save-edit">Save</button>
+              <button class="btn" id="cancel-edit">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="App.js"></script>
+</body>
+</html>
